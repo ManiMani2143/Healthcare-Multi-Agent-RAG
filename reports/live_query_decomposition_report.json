@@ -1,0 +1,1912 @@
+{
+    "test_suite": "Live Query Decomposition Integration",
+    "total_tests": 12,
+    "passed_tests": 12,
+    "failed_tests": 0,
+    "test_pass_rate": 100.0,
+    "total_execution_time": 105.53,
+    "average_response_time": 8.79,
+    "results": [
+        {
+            "test_number": 1,
+            "test_name": "Multiple claim statuses",
+            "question": "Show approved and rejected claims",
+            "passed": true,
+            "response_time": 0.0074,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "Document Agent lazy loading": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show approved and rejected claims",
+                "answer": "There are 6 approved claims with a total claim amount of INR 327,000.00. [1]\n\nThere are 3 rejected claims with a total claim amount of INR 68,000.00. [1]",
+                "status": "success",
+                "sources": [
+                    {
+                        "source_type": "csv",
+                        "document": "Claims.csv",
+                        "path": "data/Claims.csv",
+                        "source_id": 1,
+                        "agents": [
+                            "Database Agent"
+                        ],
+                        "evidence": []
+                    }
+                ],
+                "data": {
+                    "agent_results": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show approved claims",
+                            "data": {
+                                "status": "Approved",
+                                "claim_count": 6,
+                                "total_claim_amount": 327000.0,
+                                "records": [
+                                    {
+                                        "Claim_ID": "C301",
+                                        "Patient_ID": "P101",
+                                        "Policy_ID": "POL201",
+                                        "Claim_Amount": 25000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-01-05T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C303",
+                                        "Patient_ID": "P102",
+                                        "Policy_ID": "POL202",
+                                        "Claim_Amount": 80000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-01-15T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C306",
+                                        "Patient_ID": "P105",
+                                        "Policy_ID": "POL205",
+                                        "Claim_Amount": 120000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-03-01T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C307",
+                                        "Patient_ID": "P105",
+                                        "Policy_ID": "POL205",
+                                        "Claim_Amount": 60000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-03-15T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C310",
+                                        "Patient_ID": "P107",
+                                        "Policy_ID": "POL207",
+                                        "Claim_Amount": 32000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-04-05T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C312",
+                                        "Patient_ID": "P102",
+                                        "Policy_ID": "POL202",
+                                        "Claim_Amount": 10000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-04-20T00:00:00.000"
+                                    }
+                                ]
+                            },
+                            "source_ids": [
+                                1
+                            ]
+                        },
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show rejected claims",
+                            "data": {
+                                "status": "Rejected",
+                                "claim_count": 3,
+                                "total_claim_amount": 68000.0,
+                                "records": [
+                                    {
+                                        "Claim_ID": "C304",
+                                        "Patient_ID": "P103",
+                                        "Policy_ID": "POL203",
+                                        "Claim_Amount": 15000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Missing documents",
+                                        "Claim_Date": "2026-02-12T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C305",
+                                        "Patient_ID": "P104",
+                                        "Policy_ID": "POL204",
+                                        "Claim_Amount": 35000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Expired policy",
+                                        "Claim_Date": "2026-02-18T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C309",
+                                        "Patient_ID": "P107",
+                                        "Policy_ID": "POL207",
+                                        "Claim_Amount": 18000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Missing documents",
+                                        "Claim_Date": "2026-04-01T00:00:00.000"
+                                    }
+                                ]
+                            },
+                            "source_ids": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "metadata": {
+                    "agents_used": [
+                        "Database Agent"
+                    ],
+                    "total_agent_responses": 2,
+                    "successful_responses": 2,
+                    "unsuccessful_responses": 0,
+                    "total_sources": 1,
+                    "summarization_method": "deterministic_python",
+                    "llm_used_for_summary": false,
+                    "agent_details": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show approved claims",
+                            "status": "success",
+                            "error": null
+                        },
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show rejected claims",
+                            "status": "success",
+                            "error": null
+                        }
+                    ],
+                    "response_time": 0.0004,
+                    "route": "database",
+                    "route_plan": [
+                        {
+                            "question": "Show approved claims",
+                            "route_hint": "database",
+                            "reason": null,
+                            "route": "database"
+                        },
+                        {
+                            "question": "Show rejected claims",
+                            "route_hint": "database",
+                            "reason": null,
+                            "route": "database"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "execution_details": [
+                        {
+                            "route": "database",
+                            "question": "Show approved claims",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0016
+                        },
+                        {
+                            "route": "database",
+                            "question": "Show rejected claims",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0012
+                        }
+                    ],
+                    "subquestion_count": 2,
+                    "query_decomposition_used": true,
+                    "total_response_time": 0.0074
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 2,
+            "test_name": "Multiple patient IDs",
+            "question": "Show patient P101 and P105",
+            "passed": true,
+            "response_time": 0.0074,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "Document Agent lazy loading": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show patient P101 and P105",
+                "answer": "Mock Patient 1 (P101) has 2 claim(s) with a total claim amount of INR 70,000.00 and 1 insurance policy(s). [1] [2] [3]\n\nMock Patient 5 (P105) has 2 claim(s) with a total claim amount of INR 180,000.00 and 1 insurance policy(s). [1] [2] [3]",
+                "status": "success",
+                "sources": [
+                    {
+                        "source_type": "csv",
+                        "document": "Patients.csv",
+                        "path": "data/Patients.csv",
+                        "source_id": 1,
+                        "agents": [
+                            "Database Agent"
+                        ],
+                        "evidence": []
+                    },
+                    {
+                        "source_type": "csv",
+                        "document": "Claims.csv",
+                        "path": "data/Claims.csv",
+                        "source_id": 2,
+                        "agents": [
+                            "Database Agent"
+                        ],
+                        "evidence": []
+                    },
+                    {
+                        "source_type": "csv",
+                        "document": "Insurance_Policies.csv",
+                        "path": "data/Insurance_Policies.csv",
+                        "source_id": 3,
+                        "agents": [
+                            "Database Agent"
+                        ],
+                        "evidence": []
+                    }
+                ],
+                "data": {
+                    "agent_results": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show patient P101",
+                            "data": {
+                                "patient": {
+                                    "Patient_ID": "P101",
+                                    "Patient_Name": "Mock Patient 1",
+                                    "Age": 25,
+                                    "Gender": "Female",
+                                    "City": "Chennai"
+                                },
+                                "claims": [
+                                    {
+                                        "Claim_ID": "C301",
+                                        "Patient_ID": "P101",
+                                        "Policy_ID": "POL201",
+                                        "Claim_Amount": 25000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-01-05T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C302",
+                                        "Patient_ID": "P101",
+                                        "Policy_ID": "POL201",
+                                        "Claim_Amount": 45000,
+                                        "Claim_Status": "Pending",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-02-10T00:00:00.000"
+                                    }
+                                ],
+                                "policies": [
+                                    {
+                                        "Policy_ID": "POL201",
+                                        "Patient_ID": "P101",
+                                        "Policy_Type": "Individual",
+                                        "Coverage_Amount": 100000,
+                                        "Policy_Status": "Active"
+                                    }
+                                ],
+                                "claim_count": 2,
+                                "total_claim_amount": 70000.0
+                            },
+                            "source_ids": [
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show patient P105",
+                            "data": {
+                                "patient": {
+                                    "Patient_ID": "P105",
+                                    "Patient_Name": "Mock Patient 5",
+                                    "Age": 41,
+                                    "Gender": "Female",
+                                    "City": "Pune"
+                                },
+                                "claims": [
+                                    {
+                                        "Claim_ID": "C306",
+                                        "Patient_ID": "P105",
+                                        "Policy_ID": "POL205",
+                                        "Claim_Amount": 120000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-03-01T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C307",
+                                        "Patient_ID": "P105",
+                                        "Policy_ID": "POL205",
+                                        "Claim_Amount": 60000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-03-15T00:00:00.000"
+                                    }
+                                ],
+                                "policies": [
+                                    {
+                                        "Policy_ID": "POL205",
+                                        "Patient_ID": "P105",
+                                        "Policy_Type": "Family",
+                                        "Coverage_Amount": 200000,
+                                        "Policy_Status": "Active"
+                                    }
+                                ],
+                                "claim_count": 2,
+                                "total_claim_amount": 180000.0
+                            },
+                            "source_ids": [
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "metadata": {
+                    "agents_used": [
+                        "Database Agent"
+                    ],
+                    "total_agent_responses": 2,
+                    "successful_responses": 2,
+                    "unsuccessful_responses": 0,
+                    "total_sources": 3,
+                    "summarization_method": "deterministic_python",
+                    "llm_used_for_summary": false,
+                    "agent_details": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show patient P101",
+                            "status": "success",
+                            "error": null
+                        },
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show patient P105",
+                            "status": "success",
+                            "error": null
+                        }
+                    ],
+                    "response_time": 0.0001,
+                    "route": "database",
+                    "route_plan": [
+                        {
+                            "question": "Show patient P101",
+                            "route_hint": "database",
+                            "reason": null,
+                            "route": "database"
+                        },
+                        {
+                            "question": "Show patient P105",
+                            "route_hint": "database",
+                            "reason": null,
+                            "route": "database"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "execution_details": [
+                        {
+                            "route": "database",
+                            "question": "Show patient P101",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0041
+                        },
+                        {
+                            "route": "database",
+                            "question": "Show patient P105",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0018
+                        }
+                    ],
+                    "subquestion_count": 2,
+                    "query_decomposition_used": true,
+                    "total_response_time": 0.0074
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 3,
+            "test_name": "Multiple claim IDs",
+            "question": "Show claim C301 and C304",
+            "passed": true,
+            "response_time": 0.0037,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "Document Agent lazy loading": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show claim C301 and C304",
+                "answer": "Claim C301 belongs to patient P101. The claim amount is INR 25,000.00 and the status is Approved. [1] [2] [3]\n\nClaim C304 belongs to patient P103. The claim amount is INR 15,000.00 and the status is Rejected. Rejection reason: Missing documents. [1] [2] [3]",
+                "status": "success",
+                "sources": [
+                    {
+                        "source_type": "csv",
+                        "document": "Patients.csv",
+                        "path": "data/Patients.csv",
+                        "source_id": 1,
+                        "agents": [
+                            "Database Agent"
+                        ],
+                        "evidence": []
+                    },
+                    {
+                        "source_type": "csv",
+                        "document": "Claims.csv",
+                        "path": "data/Claims.csv",
+                        "source_id": 2,
+                        "agents": [
+                            "Database Agent"
+                        ],
+                        "evidence": []
+                    },
+                    {
+                        "source_type": "csv",
+                        "document": "Insurance_Policies.csv",
+                        "path": "data/Insurance_Policies.csv",
+                        "source_id": 3,
+                        "agents": [
+                            "Database Agent"
+                        ],
+                        "evidence": []
+                    }
+                ],
+                "data": {
+                    "agent_results": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show claim C301",
+                            "data": [
+                                {
+                                    "Claim_ID": "C301",
+                                    "Patient_ID": "P101",
+                                    "Policy_ID": "POL201",
+                                    "Claim_Amount": 25000,
+                                    "Claim_Status": "Approved",
+                                    "Rejection_Reason": null,
+                                    "Claim_Date": "2026-01-05T00:00:00.000",
+                                    "Patient_Name": "Mock Patient 1",
+                                    "Age": 25,
+                                    "Gender": "Female",
+                                    "City": "Chennai",
+                                    "Policy_Type": "Individual",
+                                    "Coverage_Amount": 100000,
+                                    "Policy_Status": "Active"
+                                }
+                            ],
+                            "source_ids": [
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show claim C304",
+                            "data": [
+                                {
+                                    "Claim_ID": "C304",
+                                    "Patient_ID": "P103",
+                                    "Policy_ID": "POL203",
+                                    "Claim_Amount": 15000,
+                                    "Claim_Status": "Rejected",
+                                    "Rejection_Reason": "Missing documents",
+                                    "Claim_Date": "2026-02-12T00:00:00.000",
+                                    "Patient_Name": "Mock Patient 3",
+                                    "Age": 33,
+                                    "Gender": "Female",
+                                    "City": "Bengaluru",
+                                    "Policy_Type": "Corporate",
+                                    "Coverage_Amount": 150000,
+                                    "Policy_Status": "Active"
+                                }
+                            ],
+                            "source_ids": [
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "metadata": {
+                    "agents_used": [
+                        "Database Agent"
+                    ],
+                    "total_agent_responses": 2,
+                    "successful_responses": 2,
+                    "unsuccessful_responses": 0,
+                    "total_sources": 3,
+                    "summarization_method": "deterministic_python",
+                    "llm_used_for_summary": false,
+                    "agent_details": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show claim C301",
+                            "status": "success",
+                            "error": null
+                        },
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show claim C304",
+                            "status": "success",
+                            "error": null
+                        }
+                    ],
+                    "response_time": 0.0002,
+                    "route": "database",
+                    "route_plan": [
+                        {
+                            "question": "Show claim C301",
+                            "route_hint": "database",
+                            "reason": null,
+                            "route": "database"
+                        },
+                        {
+                            "question": "Show claim C304",
+                            "route_hint": "database",
+                            "reason": null,
+                            "route": "database"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "execution_details": [
+                        {
+                            "route": "database",
+                            "question": "Show claim C301",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0016
+                        },
+                        {
+                            "route": "database",
+                            "question": "Show claim C304",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0016
+                        }
+                    ],
+                    "subquestion_count": 2,
+                    "query_decomposition_used": true,
+                    "total_response_time": 0.0037
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 4,
+            "test_name": "Live appeal reference resolution",
+            "question": "Show rejected claims and their appeal deadline",
+            "passed": true,
+            "response_time": 21.5304,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "Actual document source": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show rejected claims and their appeal deadline",
+                "answer": "There are 3 rejected claims with a total claim amount of INR 68,000.00. [1]\n\n30 days of the rejection notification [2]",
+                "status": "success",
+                "sources": [
+                    {
+                        "source_type": "csv",
+                        "document": "Claims.csv",
+                        "path": "data/Claims.csv",
+                        "source_id": 1,
+                        "agents": [
+                            "Database Agent"
+                        ]
+                    },
+                    {
+                        "source_id": 2,
+                        "document": "Claim_Guidelines.pdf",
+                        "page": 1,
+                        "chunk_id": "CHUNK_0003",
+                        "similarity_score": 0.6307,
+                        "evidence": [
+                            "Claim Appeal Process Patients can request a review of rejected claims by submitting supporting documents within 30 days of the rejection notification."
+                        ],
+                        "agents": [
+                            "Document Agent"
+                        ]
+                    }
+                ],
+                "data": {
+                    "agent_results": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show rejected claims",
+                            "data": {
+                                "status": "Rejected",
+                                "claim_count": 3,
+                                "total_claim_amount": 68000.0,
+                                "records": [
+                                    {
+                                        "Claim_ID": "C304",
+                                        "Patient_ID": "P103",
+                                        "Policy_ID": "POL203",
+                                        "Claim_Amount": 15000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Missing documents",
+                                        "Claim_Date": "2026-02-12T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C305",
+                                        "Patient_ID": "P104",
+                                        "Policy_ID": "POL204",
+                                        "Claim_Amount": 35000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Expired policy",
+                                        "Claim_Date": "2026-02-18T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C309",
+                                        "Patient_ID": "P107",
+                                        "Policy_ID": "POL207",
+                                        "Claim_Amount": 18000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Missing documents",
+                                        "Claim_Date": "2026-04-01T00:00:00.000"
+                                    }
+                                ]
+                            },
+                            "source_ids": [
+                                1
+                            ]
+                        },
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "data": null,
+                            "source_ids": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "metadata": {
+                    "agents_used": [
+                        "Database Agent",
+                        "Document Agent"
+                    ],
+                    "total_agent_responses": 2,
+                    "successful_responses": 2,
+                    "unsuccessful_responses": 0,
+                    "total_sources": 2,
+                    "summarization_method": "deterministic_python",
+                    "llm_used_for_summary": false,
+                    "agent_details": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show rejected claims",
+                            "status": "success",
+                            "error": null
+                        },
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "status": "success",
+                            "error": null
+                        }
+                    ],
+                    "response_time": 0.0005,
+                    "route": "both",
+                    "route_plan": [
+                        {
+                            "question": "Show rejected claims",
+                            "route_hint": "database",
+                            "reason": null,
+                            "route": "database"
+                        },
+                        {
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "route_hint": "document",
+                            "reason": null,
+                            "route": "document"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "execution_details": [
+                        {
+                            "route": "database",
+                            "question": "Show rejected claims",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0032
+                        },
+                        {
+                            "route": "document",
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "agent_name": "Document Agent",
+                            "status": "success",
+                            "response_time": 21.5261
+                        }
+                    ],
+                    "subquestion_count": 2,
+                    "query_decomposition_used": true,
+                    "total_response_time": 21.5304
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 5,
+            "test_name": "Three-part live compound question",
+            "question": "Show approved and rejected claims and what is the appeal deadline?",
+            "passed": true,
+            "response_time": 9.7591,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "Actual document source": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show approved and rejected claims and what is the appeal deadline?",
+                "answer": "There are 6 approved claims with a total claim amount of INR 327,000.00. [1]\n\nThere are 3 rejected claims with a total claim amount of INR 68,000.00. [1]\n\n30 days of the rejection notification [2]",
+                "status": "success",
+                "sources": [
+                    {
+                        "source_type": "csv",
+                        "document": "Claims.csv",
+                        "path": "data/Claims.csv",
+                        "source_id": 1,
+                        "agents": [
+                            "Database Agent"
+                        ],
+                        "evidence": []
+                    },
+                    {
+                        "source_id": 2,
+                        "document": "Claim_Guidelines.pdf",
+                        "page": 1,
+                        "chunk_id": "CHUNK_0003",
+                        "similarity_score": 0.6307,
+                        "evidence": [
+                            "Claim Appeal Process Patients can request a review of rejected claims by submitting supporting documents within 30 days of the rejection notification."
+                        ],
+                        "agents": [
+                            "Document Agent"
+                        ]
+                    }
+                ],
+                "data": {
+                    "agent_results": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show approved claims",
+                            "data": {
+                                "status": "Approved",
+                                "claim_count": 6,
+                                "total_claim_amount": 327000.0,
+                                "records": [
+                                    {
+                                        "Claim_ID": "C301",
+                                        "Patient_ID": "P101",
+                                        "Policy_ID": "POL201",
+                                        "Claim_Amount": 25000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-01-05T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C303",
+                                        "Patient_ID": "P102",
+                                        "Policy_ID": "POL202",
+                                        "Claim_Amount": 80000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-01-15T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C306",
+                                        "Patient_ID": "P105",
+                                        "Policy_ID": "POL205",
+                                        "Claim_Amount": 120000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-03-01T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C307",
+                                        "Patient_ID": "P105",
+                                        "Policy_ID": "POL205",
+                                        "Claim_Amount": 60000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-03-15T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C310",
+                                        "Patient_ID": "P107",
+                                        "Policy_ID": "POL207",
+                                        "Claim_Amount": 32000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-04-05T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C312",
+                                        "Patient_ID": "P102",
+                                        "Policy_ID": "POL202",
+                                        "Claim_Amount": 10000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-04-20T00:00:00.000"
+                                    }
+                                ]
+                            },
+                            "source_ids": [
+                                1
+                            ]
+                        },
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show rejected claims",
+                            "data": {
+                                "status": "Rejected",
+                                "claim_count": 3,
+                                "total_claim_amount": 68000.0,
+                                "records": [
+                                    {
+                                        "Claim_ID": "C304",
+                                        "Patient_ID": "P103",
+                                        "Policy_ID": "POL203",
+                                        "Claim_Amount": 15000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Missing documents",
+                                        "Claim_Date": "2026-02-12T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C305",
+                                        "Patient_ID": "P104",
+                                        "Policy_ID": "POL204",
+                                        "Claim_Amount": 35000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Expired policy",
+                                        "Claim_Date": "2026-02-18T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C309",
+                                        "Patient_ID": "P107",
+                                        "Policy_ID": "POL207",
+                                        "Claim_Amount": 18000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Missing documents",
+                                        "Claim_Date": "2026-04-01T00:00:00.000"
+                                    }
+                                ]
+                            },
+                            "source_ids": [
+                                1
+                            ]
+                        },
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "data": null,
+                            "source_ids": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "metadata": {
+                    "agents_used": [
+                        "Database Agent",
+                        "Document Agent"
+                    ],
+                    "total_agent_responses": 3,
+                    "successful_responses": 3,
+                    "unsuccessful_responses": 0,
+                    "total_sources": 2,
+                    "summarization_method": "deterministic_python",
+                    "llm_used_for_summary": false,
+                    "agent_details": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show approved claims",
+                            "status": "success",
+                            "error": null
+                        },
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show rejected claims",
+                            "status": "success",
+                            "error": null
+                        },
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "status": "success",
+                            "error": null
+                        }
+                    ],
+                    "response_time": 0.0006,
+                    "route": "both",
+                    "route_plan": [
+                        {
+                            "question": "Show approved claims",
+                            "route_hint": "database",
+                            "reason": null,
+                            "route": "database"
+                        },
+                        {
+                            "question": "Show rejected claims",
+                            "route_hint": "database",
+                            "reason": null,
+                            "route": "database"
+                        },
+                        {
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "route_hint": "document",
+                            "reason": null,
+                            "route": "document"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "execution_details": [
+                        {
+                            "route": "database",
+                            "question": "Show approved claims",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.003
+                        },
+                        {
+                            "route": "database",
+                            "question": "Show rejected claims",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.004
+                        },
+                        {
+                            "route": "document",
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "agent_name": "Document Agent",
+                            "status": "success",
+                            "response_time": 9.7431
+                        }
+                    ],
+                    "subquestion_count": 3,
+                    "query_decomposition_used": true,
+                    "total_response_time": 9.7591
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 6,
+            "test_name": "Highest claim and document requirements",
+            "question": "Show highest claim and required claim documents",
+            "passed": true,
+            "response_time": 34.0822,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "Actual document source": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show highest claim and required claim documents",
+                "answer": "The highest-value claim is C306 belonging to patient P105, with an amount of INR 120,000.00. [1] [2]\n\nClaim form, insurance policy details, hospital bills, medical reports and discharge summary. [3]",
+                "status": "success",
+                "sources": [
+                    {
+                        "source_type": "csv",
+                        "document": "Patients.csv",
+                        "path": "data/Patients.csv",
+                        "source_id": 1,
+                        "agents": [
+                            "Database Agent"
+                        ]
+                    },
+                    {
+                        "source_type": "csv",
+                        "document": "Claims.csv",
+                        "path": "data/Claims.csv",
+                        "source_id": 2,
+                        "agents": [
+                            "Database Agent"
+                        ]
+                    },
+                    {
+                        "source_id": 3,
+                        "document": "Claim_Guidelines.pdf",
+                        "page": 1,
+                        "chunk_id": "CHUNK_0001",
+                        "similarity_score": 0.4825,
+                        "evidence": [
+                            "Patients must submit a completed claim form, insurance policy details, hospital bills, medical reports and discharge summary."
+                        ],
+                        "agents": [
+                            "Document Agent"
+                        ]
+                    }
+                ],
+                "data": {
+                    "agent_results": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show highest claim",
+                            "data": [
+                                {
+                                    "Claim_ID": "C306",
+                                    "Patient_ID": "P105",
+                                    "Policy_ID": "POL205",
+                                    "Claim_Amount": 120000,
+                                    "Claim_Status": "Approved",
+                                    "Rejection_Reason": null,
+                                    "Claim_Date": "2026-03-01T00:00:00.000",
+                                    "Patient_Name": "Mock Patient 5",
+                                    "Age": 41,
+                                    "Gender": "Female",
+                                    "City": "Pune",
+                                    "Policy_Type": "Family",
+                                    "Coverage_Amount": 200000,
+                                    "Policy_Status": "Active"
+                                }
+                            ],
+                            "source_ids": [
+                                1,
+                                2
+                            ]
+                        },
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "What documents are required for insurance claims",
+                            "data": null,
+                            "source_ids": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "metadata": {
+                    "agents_used": [
+                        "Database Agent",
+                        "Document Agent"
+                    ],
+                    "total_agent_responses": 2,
+                    "successful_responses": 2,
+                    "unsuccessful_responses": 0,
+                    "total_sources": 3,
+                    "summarization_method": "deterministic_python",
+                    "llm_used_for_summary": false,
+                    "agent_details": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show highest claim",
+                            "status": "success",
+                            "error": null
+                        },
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "What documents are required for insurance claims",
+                            "status": "success",
+                            "error": null
+                        }
+                    ],
+                    "response_time": 0.0002,
+                    "route": "both",
+                    "route_plan": [
+                        {
+                            "question": "Show highest claim",
+                            "route_hint": null,
+                            "reason": null,
+                            "route": "database"
+                        },
+                        {
+                            "question": "What documents are required for insurance claims",
+                            "route_hint": "document",
+                            "reason": null,
+                            "route": "document"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "execution_details": [
+                        {
+                            "route": "database",
+                            "question": "Show highest claim",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0025
+                        },
+                        {
+                            "route": "document",
+                            "question": "What documents are required for insurance claims",
+                            "agent_name": "Document Agent",
+                            "status": "success",
+                            "response_time": 34.0746
+                        }
+                    ],
+                    "subquestion_count": 2,
+                    "query_decomposition_used": true,
+                    "total_response_time": 34.0821
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 7,
+            "test_name": "Waiting period and patient information",
+            "question": "Show patient P101 and what is the waiting period for pre-existing conditions?",
+            "passed": true,
+            "response_time": 19.5915,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "Actual document source": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show patient P101 and what is the waiting period for pre-existing conditions?",
+                "answer": "Mock Patient 1 (P101) has 2 claim(s) with a total claim amount of INR 70,000.00 and 1 insurance policy(s). [1] [2] [3]\n\n24 months [4]",
+                "status": "success",
+                "sources": [
+                    {
+                        "source_type": "csv",
+                        "document": "Patients.csv",
+                        "path": "data/Patients.csv",
+                        "source_id": 1,
+                        "agents": [
+                            "Database Agent"
+                        ]
+                    },
+                    {
+                        "source_type": "csv",
+                        "document": "Claims.csv",
+                        "path": "data/Claims.csv",
+                        "source_id": 2,
+                        "agents": [
+                            "Database Agent"
+                        ]
+                    },
+                    {
+                        "source_type": "csv",
+                        "document": "Insurance_Policies.csv",
+                        "path": "data/Insurance_Policies.csv",
+                        "source_id": 3,
+                        "agents": [
+                            "Database Agent"
+                        ]
+                    },
+                    {
+                        "source_id": 4,
+                        "document": "Insurance_Policy.pdf",
+                        "page": 1,
+                        "chunk_id": "CHUNK_0008",
+                        "similarity_score": 0.6079,
+                        "evidence": [
+                            "Pre-existing Conditions Pre-existing conditions are eligible after a waiting period of 24 months under this mock insurance policy."
+                        ],
+                        "agents": [
+                            "Document Agent"
+                        ]
+                    }
+                ],
+                "data": {
+                    "agent_results": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show patient P101",
+                            "data": {
+                                "patient": {
+                                    "Patient_ID": "P101",
+                                    "Patient_Name": "Mock Patient 1",
+                                    "Age": 25,
+                                    "Gender": "Female",
+                                    "City": "Chennai"
+                                },
+                                "claims": [
+                                    {
+                                        "Claim_ID": "C301",
+                                        "Patient_ID": "P101",
+                                        "Policy_ID": "POL201",
+                                        "Claim_Amount": 25000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-01-05T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C302",
+                                        "Patient_ID": "P101",
+                                        "Policy_ID": "POL201",
+                                        "Claim_Amount": 45000,
+                                        "Claim_Status": "Pending",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-02-10T00:00:00.000"
+                                    }
+                                ],
+                                "policies": [
+                                    {
+                                        "Policy_ID": "POL201",
+                                        "Patient_ID": "P101",
+                                        "Policy_Type": "Individual",
+                                        "Coverage_Amount": 100000,
+                                        "Policy_Status": "Active"
+                                    }
+                                ],
+                                "claim_count": 2,
+                                "total_claim_amount": 70000.0
+                            },
+                            "source_ids": [
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "what is the waiting period for pre-existing conditions",
+                            "data": null,
+                            "source_ids": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "metadata": {
+                    "agents_used": [
+                        "Database Agent",
+                        "Document Agent"
+                    ],
+                    "total_agent_responses": 2,
+                    "successful_responses": 2,
+                    "unsuccessful_responses": 0,
+                    "total_sources": 4,
+                    "summarization_method": "deterministic_python",
+                    "llm_used_for_summary": false,
+                    "agent_details": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show patient P101",
+                            "status": "success",
+                            "error": null
+                        },
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "what is the waiting period for pre-existing conditions",
+                            "status": "success",
+                            "error": null
+                        }
+                    ],
+                    "response_time": 0.0003,
+                    "route": "both",
+                    "route_plan": [
+                        {
+                            "question": "Show patient P101",
+                            "route_hint": null,
+                            "reason": null,
+                            "route": "database"
+                        },
+                        {
+                            "question": "what is the waiting period for pre-existing conditions",
+                            "route_hint": null,
+                            "reason": null,
+                            "route": "document"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "execution_details": [
+                        {
+                            "route": "database",
+                            "question": "Show patient P101",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0046
+                        },
+                        {
+                            "route": "document",
+                            "question": "what is the waiting period for pre-existing conditions",
+                            "agent_name": "Document Agent",
+                            "status": "success",
+                            "response_time": 19.5848
+                        }
+                    ],
+                    "subquestion_count": 2,
+                    "query_decomposition_used": true,
+                    "total_response_time": 19.5915
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 8,
+            "test_name": "Unsupported date filter",
+            "question": "Show approved claims in March",
+            "passed": true,
+            "response_time": 0.0004,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "No unsupported sources": true,
+                "No agents executed": true,
+                "No unfiltered claim results": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show approved claims in March",
+                "answer": "Specific date filters are not yet supported by the Database Agent.",
+                "status": "no_information",
+                "sources": [],
+                "data": null,
+                "metadata": {
+                    "route": "unsupported",
+                    "agents_used": [],
+                    "route_plan": [
+                        {
+                            "question": "Show approved claims in March",
+                            "route_hint": null,
+                            "reason": "Specific date filters are not yet supported by the Database Agent.",
+                            "route": "unsupported"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "response_time": 0.0004
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 9,
+            "test_name": "Partial response with live document answer",
+            "question": "Show approved claims in March and what is the appeal deadline?",
+            "passed": true,
+            "response_time": 20.4791,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "Actual document source": true,
+                "Supported results preserved": true,
+                "No unfiltered claim results": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show approved claims in March and what is the appeal deadline?",
+                "answer": "For 'Show approved claims in March': Specific date filters are not yet supported by the Database Agent.\n\nThe deadline for appealing a rejected insurance claim is 30 days of the rejection notification. [1]",
+                "status": "partial_success",
+                "sources": [
+                    {
+                        "source_id": 1,
+                        "document": "Claim_Guidelines.pdf",
+                        "page": 1,
+                        "chunk_id": "CHUNK_0003",
+                        "similarity_score": 0.6307,
+                        "evidence": [
+                            "Claim Appeal Process Patients can request a review of rejected claims by submitting supporting documents within 30 days of the rejection notification."
+                        ],
+                        "agents": [
+                            "Document Agent"
+                        ]
+                    }
+                ],
+                "data": {
+                    "agent_results": [
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "data": null,
+                            "source_ids": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "metadata": {
+                    "agents_used": [
+                        "Supervisor Agent",
+                        "Document Agent"
+                    ],
+                    "total_agent_responses": 2,
+                    "successful_responses": 1,
+                    "unsuccessful_responses": 1,
+                    "total_sources": 1,
+                    "summarization_method": "deterministic_python",
+                    "llm_used_for_summary": false,
+                    "agent_details": [
+                        {
+                            "agent_name": "Supervisor Agent",
+                            "question": "Show approved claims in March",
+                            "status": "no_information",
+                            "error": null
+                        },
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "status": "success",
+                            "error": null
+                        }
+                    ],
+                    "response_time": 0.0002,
+                    "route": "document",
+                    "route_plan": [
+                        {
+                            "question": "Show approved claims in March",
+                            "route_hint": null,
+                            "reason": "Specific date filters are not yet supported by the Database Agent.",
+                            "route": "unsupported"
+                        },
+                        {
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "route_hint": "document",
+                            "reason": null,
+                            "route": "document"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "execution_details": [
+                        {
+                            "route": "unsupported",
+                            "question": "Show approved claims in March",
+                            "agent_name": "Supervisor Agent",
+                            "status": "no_information",
+                            "response_time": 0.0
+                        },
+                        {
+                            "route": "document",
+                            "question": "What is the deadline for appealing a rejected insurance claim",
+                            "agent_name": "Document Agent",
+                            "status": "success",
+                            "response_time": 20.4784
+                        }
+                    ],
+                    "subquestion_count": 2,
+                    "query_decomposition_used": true,
+                    "total_response_time": 20.479
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 10,
+            "test_name": "Missing document information",
+            "question": "Show rejected claims and what is the annual premium?",
+            "passed": true,
+            "response_time": 0.025,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "Supported results preserved": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show rejected claims and what is the annual premium?",
+                "answer": "There are 3 rejected claims with a total claim amount of INR 68,000.00. [1]\n\nFor 'what is the annual premium': The requested information is not available in the provided healthcare documents.",
+                "status": "partial_success",
+                "sources": [
+                    {
+                        "source_type": "csv",
+                        "document": "Claims.csv",
+                        "path": "data/Claims.csv",
+                        "source_id": 1,
+                        "agents": [
+                            "Database Agent"
+                        ]
+                    }
+                ],
+                "data": {
+                    "agent_results": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show rejected claims",
+                            "data": {
+                                "status": "Rejected",
+                                "claim_count": 3,
+                                "total_claim_amount": 68000.0,
+                                "records": [
+                                    {
+                                        "Claim_ID": "C304",
+                                        "Patient_ID": "P103",
+                                        "Policy_ID": "POL203",
+                                        "Claim_Amount": 15000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Missing documents",
+                                        "Claim_Date": "2026-02-12T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C305",
+                                        "Patient_ID": "P104",
+                                        "Policy_ID": "POL204",
+                                        "Claim_Amount": 35000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Expired policy",
+                                        "Claim_Date": "2026-02-18T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C309",
+                                        "Patient_ID": "P107",
+                                        "Policy_ID": "POL207",
+                                        "Claim_Amount": 18000,
+                                        "Claim_Status": "Rejected",
+                                        "Rejection_Reason": "Missing documents",
+                                        "Claim_Date": "2026-04-01T00:00:00.000"
+                                    }
+                                ]
+                            },
+                            "source_ids": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "metadata": {
+                    "agents_used": [
+                        "Database Agent",
+                        "Document Agent"
+                    ],
+                    "total_agent_responses": 2,
+                    "successful_responses": 1,
+                    "unsuccessful_responses": 1,
+                    "total_sources": 1,
+                    "summarization_method": "deterministic_python",
+                    "llm_used_for_summary": false,
+                    "agent_details": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show rejected claims",
+                            "status": "success",
+                            "error": null
+                        },
+                        {
+                            "agent_name": "Document Agent",
+                            "question": "what is the annual premium",
+                            "status": "no_information",
+                            "error": null
+                        }
+                    ],
+                    "response_time": 0.0002,
+                    "route": "both",
+                    "route_plan": [
+                        {
+                            "question": "Show rejected claims",
+                            "route_hint": null,
+                            "reason": null,
+                            "route": "database"
+                        },
+                        {
+                            "question": "what is the annual premium",
+                            "route_hint": null,
+                            "reason": null,
+                            "route": "document"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "execution_details": [
+                        {
+                            "route": "database",
+                            "question": "Show rejected claims",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0025
+                        },
+                        {
+                            "route": "document",
+                            "question": "what is the annual premium",
+                            "agent_name": "Document Agent",
+                            "status": "no_information",
+                            "response_time": 0.0214
+                        }
+                    ],
+                    "subquestion_count": 2,
+                    "query_decomposition_used": true,
+                    "total_response_time": 0.025
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 11,
+            "test_name": "Duplicate question removal",
+            "question": "Show approved claims and show approved claims",
+            "passed": true,
+            "response_time": 0.0026,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "No duplicate execution": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "Show approved claims and show approved claims",
+                "answer": "There are 6 approved claims with a total claim amount of INR 327,000.00. [1]",
+                "status": "success",
+                "sources": [
+                    {
+                        "source_type": "csv",
+                        "document": "Claims.csv",
+                        "path": "data/Claims.csv",
+                        "source_id": 1,
+                        "agents": [
+                            "Database Agent"
+                        ]
+                    }
+                ],
+                "data": {
+                    "agent_results": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show approved claims",
+                            "data": {
+                                "status": "Approved",
+                                "claim_count": 6,
+                                "total_claim_amount": 327000.0,
+                                "records": [
+                                    {
+                                        "Claim_ID": "C301",
+                                        "Patient_ID": "P101",
+                                        "Policy_ID": "POL201",
+                                        "Claim_Amount": 25000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-01-05T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C303",
+                                        "Patient_ID": "P102",
+                                        "Policy_ID": "POL202",
+                                        "Claim_Amount": 80000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-01-15T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C306",
+                                        "Patient_ID": "P105",
+                                        "Policy_ID": "POL205",
+                                        "Claim_Amount": 120000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-03-01T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C307",
+                                        "Patient_ID": "P105",
+                                        "Policy_ID": "POL205",
+                                        "Claim_Amount": 60000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-03-15T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C310",
+                                        "Patient_ID": "P107",
+                                        "Policy_ID": "POL207",
+                                        "Claim_Amount": 32000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-04-05T00:00:00.000"
+                                    },
+                                    {
+                                        "Claim_ID": "C312",
+                                        "Patient_ID": "P102",
+                                        "Policy_ID": "POL202",
+                                        "Claim_Amount": 10000,
+                                        "Claim_Status": "Approved",
+                                        "Rejection_Reason": null,
+                                        "Claim_Date": "2026-04-20T00:00:00.000"
+                                    }
+                                ]
+                            },
+                            "source_ids": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "metadata": {
+                    "agents_used": [
+                        "Database Agent"
+                    ],
+                    "total_agent_responses": 1,
+                    "successful_responses": 1,
+                    "unsuccessful_responses": 0,
+                    "total_sources": 1,
+                    "summarization_method": "deterministic_python",
+                    "llm_used_for_summary": false,
+                    "agent_details": [
+                        {
+                            "agent_name": "Database Agent",
+                            "question": "Show approved claims",
+                            "status": "success",
+                            "error": null
+                        }
+                    ],
+                    "response_time": 0.0003,
+                    "route": "database",
+                    "route_plan": [
+                        {
+                            "question": "Show approved claims",
+                            "route_hint": null,
+                            "reason": null,
+                            "route": "database"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "execution_details": [
+                        {
+                            "route": "database",
+                            "question": "Show approved claims",
+                            "agent_name": "Database Agent",
+                            "status": "success",
+                            "response_time": 0.0018
+                        }
+                    ],
+                    "subquestion_count": 1,
+                    "query_decomposition_used": true,
+                    "total_response_time": 0.0026
+                },
+                "error": null
+            }
+        },
+        {
+            "test_number": 12,
+            "test_name": "Unsupported general question",
+            "question": "How do I install Kubernetes?",
+            "passed": true,
+            "response_time": 0.0003,
+            "checks": {
+                "Correct route": true,
+                "Correct response status": true,
+                "Expected answer keywords": true,
+                "Required sources available": true,
+                "Correct subquestion count": true,
+                "Correct document execution count": true,
+                "Citation consistency": true,
+                "Document evidence available": true,
+                "Expected evidence keywords": true,
+                "No unsupported sources": true,
+                "No agents executed": true
+            },
+            "missing_answer_keywords": [],
+            "missing_evidence_keywords": [],
+            "response": {
+                "agent_name": "Supervisor Agent",
+                "question": "How do I install Kubernetes?",
+                "answer": "I can help with healthcare insurance policies, claims, patient records and claim guidelines.",
+                "status": "no_information",
+                "sources": [],
+                "data": null,
+                "metadata": {
+                    "route": "unsupported",
+                    "agents_used": [],
+                    "route_plan": [
+                        {
+                            "question": "How do I install Kubernetes",
+                            "route_hint": null,
+                            "reason": null,
+                            "route": "unsupported"
+                        }
+                    ],
+                    "routing_method": "rule_based_with_decomposition",
+                    "response_time": 0.0003
+                },
+                "error": null
+            }
+        }
+    ]
+}

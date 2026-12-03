@@ -1,0 +1,164 @@
+=================================================================
+HEALTHCARE STREAMLIT FRONTEND TESTING
+=================================================================
+test_01_application_loads (__main__.TestHealthcareFrontend.test_01_application_loads) ... 2026-12-03 07:29:06.700 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_02_navigation_options (__main__.TestHealthcareFrontend.test_02_navigation_options) ... 2026-12-03 07:29:07.987 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_03_backend_health (__main__.TestHealthcareFrontend.test_03_backend_health) ... 2026-12-03 07:29:08.298 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_04_ollama_model_available (__main__.TestHealthcareFrontend.test_04_ollama_model_available) ... 2026-12-03 07:29:08.596 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_05_initial_chat_history (__main__.TestHealthcareFrontend.test_05_initial_chat_history) ... 2026-12-03 07:29:08.898 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_06_suggested_questions (__main__.TestHealthcareFrontend.test_06_suggested_questions) ... 2026-12-03 07:29:09.200 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_07_database_chatbot (__main__.TestHealthcareFrontend.test_07_database_chatbot) ... 2026-12-03 07:29:09.496 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_08_suggested_question_execution (__main__.TestHealthcareFrontend.test_08_suggested_question_execution) ... 2026-12-03 07:29:09.887 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_09_chat_history_multiple_questions (__main__.TestHealthcareFrontend.test_09_chat_history_multiple_questions) ... 2026-12-03 07:29:10.388 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_10_clear_chat_history (__main__.TestHealthcareFrontend.test_10_clear_chat_history) ... 2026-12-03 07:29:10.867 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_11_source_citations (__main__.TestHealthcareFrontend.test_11_source_citations) ... 2026-12-03 07:29:11.336 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_12_agent_execution_details (__main__.TestHealthcareFrontend.test_12_agent_execution_details) ... 2026-12-03 07:29:11.740 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_13_unsupported_question (__main__.TestHealthcareFrontend.test_13_unsupported_question) ... 2026-12-03 07:29:12.151 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_14_claims_page (__main__.TestHealthcareFrontend.test_14_claims_page) ... 2026-12-03 07:29:12.553 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 07:29:12.935 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_15_approved_claims_filter (__main__.TestHealthcareFrontend.test_15_approved_claims_filter) ... 2026-12-03 07:29:12.958 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 07:29:13.345 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:13.419 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_16_rejected_claims_filter (__main__.TestHealthcareFrontend.test_16_rejected_claims_filter) ... 2026-12-03 07:29:13.427 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 07:29:11.345 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:11.419 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_17_patient_filter (__main__.TestHealthcareFrontend.test_17_patient_filter) ... 2026-12-03 07:29:11.426 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 07:29:11.793 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:11.866 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_18_policy_filter (__main__.TestHealthcareFrontend.test_18_policy_filter) ... 2026-12-03 07:29:11.873 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 07:29:12.246 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:12.317 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_19_no_matching_claims (__main__.TestHealthcareFrontend.test_19_no_matching_claims) ... 2026-12-03 07:29:12.325 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 07:29:12.693 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_20_claims_pagination (__main__.TestHealthcareFrontend.test_20_claims_pagination) ... 2026-12-03 07:29:12.767 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 07:29:13.145 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:13.225 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:13.302 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:13.369 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:13.450 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:13.517 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:13.600 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 07:29:13.663 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_21_documents_page (__main__.TestHealthcareFrontend.test_21_documents_page) ... 2026-12-03 07:29:13.673 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 07:29:14.099 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_22_document_inventory (__main__.TestHealthcareFrontend.test_22_document_inventory) ... 2026-12-03 07:29:14.107 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 07:29:14.559 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_23_dashboard_placeholder (__main__.TestHealthcareFrontend.test_23_dashboard_placeholder) ... 2026-12-03 07:29:14.569 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_24_health_refresh (__main__.TestHealthcareFrontend.test_24_health_refresh) ... 2026-12-03 07:29:14.983 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_25_backend_offline_handling (__main__.TestHealthcareFrontend.test_25_backend_offline_handling) ... 2026-12-03 07:29:15.469 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_26_chat_api_error_handling (__main__.TestHealthcareFrontend.test_26_chat_api_error_handling) ... 2026-12-03 07:29:15.850 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_27_degraded_health_handling (__main__.TestHealthcareFrontend.test_27_degraded_health_handling) ... 2026-12-03 07:29:16.246 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_28_partial_success_handling (__main__.TestHealthcareFrontend.test_28_partial_success_handling) ... 2026-12-03 07:29:16.621 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 12.751s
+
+OK

@@ -1,0 +1,37 @@
+
+HEALTHCARE INSURANCE FAQ
+
+Synthetic document for demonstration only.
+
+Question: What is an approved claim?
+Answer: An approved claim is a claim accepted
+by the insurer after successful verification.
+
+Question: What is a pending claim?
+Answer: A pending claim requires additional
+verification or supporting documents.
+
+Question: Why are claims rejected?
+Answer: Claims may be rejected because of missing
+documents, expired policies or excluded treatments.
+
+Question: What documents are required?
+Answer: Claim form, insurance policy details,
+hospital bills, medical reports and discharge summary.
+
+Question: What is cashless hospitalization?
+Answer: Eligible hospital expenses are settled
+directly with an approved network hospital,
+subject to insurer authorization.
+
+Question: Can an expired policy be used?
+Answer: No. The policy must be active on the
+date of treatment.
+
+Question: Can a rejected claim be reviewed?
+Answer: Yes. Supporting documents can be
+submitted through the claim appeal process.
+
+Question: What is the claim processing time?
+Answer: The demonstration target is 7 to 15
+working days for complete claims.

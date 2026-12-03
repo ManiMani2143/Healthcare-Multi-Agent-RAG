@@ -1,0 +1,70 @@
+HEALTHCARE PROJECT VERIFICATION
+==================================================
+Generated: 2026-12-03 08:01:40.680524
+Python: 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+Required files: 32
+Missing files: 0
+
+Dependency validation:
+No broken requirements found.
+
+
+
+Syntax validation:
+PASSED
+
+
+
+Existing test log summaries:
+
+api_integration_tests.log
+test_26_openapi_schema (__main__.TestHealthcareAPIIntegration.test_26_openapi_schema) ... ok
+
+API integration testing completed.
+
+----------------------------------------------------------------------
+Ran 26 tests in 79.808s
+
+OK
+
+api_resilience_tests.log
+2026-12-03 06:47:36,157 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 200 OK"
+ok
+2026-12-03 06:47:36,160 - INFO - Shutting down Healthcare API
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.349s
+
+OK
+
+frontend_tests.log
+ok
+test_28_partial_success_handling (__main__.TestHealthcareFrontend.test_28_partial_success_handling) ... 2026-12-03 07:29:16.621 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 12.751s
+
+OK
+
+dashboard_tests.log
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.889s
+
+OK
+
+frontend_final_tests.log
+ok
+test_28_partial_success_handling (__main__.TestHealthcareFrontend.test_28_partial_success_handling) ... 2026-12-03 07:54:51.525 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 17.081s
+
+OK
+
+Existing logs are not a new test execution.

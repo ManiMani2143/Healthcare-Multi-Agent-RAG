@@ -1,0 +1,11 @@
+Patient_ID,Patient_Name,Age,Gender,City
+P101,Mock Patient 1,25,Female,Chennai
+P102,Mock Patient 2,29,Male,Pune
+P103,Mock Patient 3,33,Female,Bengaluru
+P104,Mock Patient 4,37,Male,Chennai
+P105,Mock Patient 5,41,Female,Pune
+P106,Mock Patient 6,45,Male,Bengaluru
+P107,Mock Patient 7,49,Female,Chennai
+P108,Mock Patient 8,53,Male,Pune
+P109,Mock Patient 9,57,Female,Bengaluru
+P110,Mock Patient 10,61,Male,Chennai

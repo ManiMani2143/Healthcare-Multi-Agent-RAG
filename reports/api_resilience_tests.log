@@ -1,0 +1,122 @@
+
+=================================================================
+HEALTHCARE API - FAILURE AND RESILIENCE TESTS
+=================================================================
+2026-12-03 06:47:35,841 - INFO - Starting Healthcare Multi-Agent API
+Initializing Healthcare Backend Service...
+
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Healthcare Backend Service initialized successfully
+2026-12-03 06:47:35,880 - INFO - Healthcare API started successfully
+test_01_ollama_unavailable (__main__.TestAPIResilience.test_01_ollama_unavailable) ... 2026-12-03 06:47:35,904 - INFO - HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+ok
+test_02_ollama_model_missing (__main__.TestAPIResilience.test_02_ollama_model_missing) ... 2026-12-03 06:47:35,920 - INFO - HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+ok
+test_03_missing_project_files (__main__.TestAPIResilience.test_03_missing_project_files) ... 2026-12-03 06:47:36,039 - INFO - HTTP Request: GET http://testserver/health "HTTP/1.1 503 Service Unavailable"
+ok
+test_04_supervisor_exception (__main__.TestAPIResilience.test_04_supervisor_exception) ... 2026-12-03 06:47:36,046 - ERROR - Unable to process chatbot question
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/Desktop/Healthcare_Multi_Agent_RAG/backend/services.py", line 79, in ask
+    response = self.supervisor.run(question)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+RuntimeError: Simulated internal failure
+2026-12-03 06:47:36,056 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 500 Internal Server Error"
+ok
+test_05_agent_error_response (__main__.TestAPIResilience.test_05_agent_error_response) ... 2026-12-03 06:47:36,061 - ERROR - Agent processing failed: Sensitive internal error
+2026-12-03 06:47:36,062 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 500 Internal Server Error"
+ok
+test_06_claims_service_failure (__main__.TestAPIResilience.test_06_claims_service_failure) ... 2026-12-03 06:47:36,069 - ERROR - Unable to retrieve claim records
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/Desktop/Healthcare_Multi_Agent_RAG/backend/main.py", line 236, in get_claims
+    return service.get_claims(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+RuntimeError: Simulated CSV read failure
+2026-12-03 06:47:36,072 - INFO - HTTP Request: GET http://testserver/claims "HTTP/1.1 500 Internal Server Error"
+ok
+test_07_documents_service_failure (__main__.TestAPIResilience.test_07_documents_service_failure) ... 2026-12-03 06:47:36,084 - ERROR - Unable to retrieve documents
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/Desktop/Healthcare_Multi_Agent_RAG/backend/main.py", line 270, in get_documents
+    return service.get_documents()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+RuntimeError: Simulated metadata failure
+2026-12-03 06:47:36,086 - INFO - HTTP Request: GET http://testserver/documents "HTTP/1.1 500 Internal Server Error"
+ok
+test_08_invalid_agent_response (__main__.TestAPIResilience.test_08_invalid_agent_response) ... 2026-12-03 06:47:36,092 - ERROR - Unable to process chatbot question
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/Desktop/Healthcare_Multi_Agent_RAG/backend/services.py", line 83, in ask
+    raise TypeError(
+TypeError: Invalid Supervisor Agent response
+2026-12-03 06:47:36,095 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 500 Internal Server Error"
+ok
+test_09_database_available_during_ollama_failure (__main__.TestAPIResilience.test_09_database_available_during_ollama_failure) ... 2026-12-03 06:47:36,114 - INFO - HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+2026-12-03 06:47:36,134 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 200 OK"
+ok
+test_10_recovery_after_failure (__main__.TestAPIResilience.test_10_recovery_after_failure) ... 2026-12-03 06:47:36,140 - ERROR - Unable to process chatbot question
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/Desktop/Healthcare_Multi_Agent_RAG/backend/services.py", line 79, in ask
+    response = self.supervisor.run(question)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+RuntimeError: Temporary simulated failure
+2026-12-03 06:47:36,143 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 500 Internal Server Error"
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+2026-12-03 06:47:36,157 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 200 OK"
+ok
+2026-12-03 06:47:36,160 - INFO - Shutting down Healthcare API
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.349s
+
+OK

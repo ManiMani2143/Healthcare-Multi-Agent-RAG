@@ -1,0 +1,74 @@
+=================================================================
+HEALTHCARE ANALYTICS DATA VALIDATION
+=================================================================
+
+1. KPI METRICS
+-----------------------------------------------------------------
+total_patients: 10
+total_claims: 12
+total_claim_amount: 557000.0
+approved_claims: 6
+pending_claims: 3
+rejected_claims: 3
+approval_rate: 50.0
+rejection_rate: 25.0
+patients_with_claims: 8
+patients_without_claims: 2
+
+2. CLAIM STATUS SUMMARY
+-----------------------------------------------------------------
+Claim_Status  Claim_Count  Total_Amount
+    Approved            6        327000
+     Pending            3        162000
+    Rejected            3         68000
+
+3. TOP 5 PATIENTS
+-----------------------------------------------------------------
+Patient_ID  Claim_Count  Total_Amount
+      P105            2        180000
+      P108            1         95000
+      P102            2         90000
+      P101            2         70000
+      P107            2         50000
+
+4. MONTHLY CLAIM TRENDS
+-----------------------------------------------------------------
+  Month  Claim_Count  Total_Amount
+2026-01            2        105000
+2026-02            3         95000
+2026-03            3        202000
+2026-04            4        155000
+
+5. REJECTION SUMMARY
+-----------------------------------------------------------------
+ Rejection_Reason  Claim_Count  Total_Amount
+Missing documents            2         33000
+   Expired policy            1         35000
+
+6. AUTOMATED VALIDATION
+-----------------------------------------------------------------
+[PASS] Total patients
+[PASS] Total claims
+[PASS] Total claim amount
+[PASS] Approved claims
+[PASS] Pending claims
+[PASS] Rejected claims
+[PASS] Approval rate
+[PASS] Rejection rate
+[PASS] Patients with claims
+[PASS] Patients without claims
+[PASS] Status count reconciliation
+[PASS] Status amount reconciliation
+[PASS] Top patient
+[PASS] Highest patient claim amount
+[PASS] Monthly count reconciliation
+[PASS] Monthly amount reconciliation
+[PASS] Rejection count reconciliation
+[PASS] Rejected claim amount
+
+=================================================================
+Total checks : 18
+Passed       : 18
+Failed       : 0
+=================================================================
+Analytics data preparation completed successfully.

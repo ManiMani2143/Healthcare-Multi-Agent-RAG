@@ -1,0 +1,11 @@
+Policy_ID,Patient_ID,Policy_Type,Coverage_Amount,Policy_Status
+POL201,P101,Individual,100000,Active
+POL202,P102,Family,125000,Active
+POL203,P103,Corporate,150000,Active
+POL204,P104,Individual,175000,Expired
+POL205,P105,Family,200000,Active
+POL206,P106,Corporate,225000,Active
+POL207,P107,Individual,250000,Active
+POL208,P108,Family,275000,Active
+POL209,P109,Corporate,300000,Active
+POL210,P110,Individual,325000,Active

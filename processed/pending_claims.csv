@@ -1,0 +1,4 @@
+Claim_ID,Patient_ID,Policy_ID,Claim_Amount,Claim_Status,Rejection_Reason,Claim_Date,Patient_Name,Age,Gender,City,Policy_Type,Coverage_Amount,Policy_Status
+C302,P101,POL201,45000,Pending,,2026-02-10,Mock Patient 1,25,Female,Chennai,Individual,100000,Active
+C308,P106,POL206,22000,Pending,,2026-03-20,Mock Patient 6,45,Male,Bengaluru,Corporate,225000,Active
+C311,P108,POL208,95000,Pending,,2026-04-12,Mock Patient 8,53,Male,Pune,Family,275000,Active

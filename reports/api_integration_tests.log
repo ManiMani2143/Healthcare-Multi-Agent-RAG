@@ -1,0 +1,43 @@
+
+=================================================================
+HEALTHCARE MULTI-AGENT RAG - API INTEGRATION TESTS
+=================================================================
+API URL: http://127.0.0.1:8000
+API connectivity: SUCCESS
+test_01_root_endpoint (__main__.TestHealthcareAPIIntegration.test_01_root_endpoint) ... ok
+test_02_health_endpoint (__main__.TestHealthcareAPIIntegration.test_02_health_endpoint) ... ok
+test_03_all_claims (__main__.TestHealthcareAPIIntegration.test_03_all_claims) ... ok
+test_04_approved_claims (__main__.TestHealthcareAPIIntegration.test_04_approved_claims) ... ok
+test_05_pending_claims (__main__.TestHealthcareAPIIntegration.test_05_pending_claims) ... ok
+test_06_rejected_claims (__main__.TestHealthcareAPIIntegration.test_06_rejected_claims) ... ok
+test_07_patient_filter (__main__.TestHealthcareAPIIntegration.test_07_patient_filter) ... ok
+test_08_policy_filter (__main__.TestHealthcareAPIIntegration.test_08_policy_filter) ... ok
+test_09_combined_filters (__main__.TestHealthcareAPIIntegration.test_09_combined_filters) ... ok
+test_10_pagination (__main__.TestHealthcareAPIIntegration.test_10_pagination) ... ok
+test_11_unknown_patient (__main__.TestHealthcareAPIIntegration.test_11_unknown_patient) ... ok
+test_12_documents_endpoint (__main__.TestHealthcareAPIIntegration.test_12_documents_endpoint) ... ok
+test_13_database_agent (__main__.TestHealthcareAPIIntegration.test_13_database_agent) ... ok
+test_14_document_agent (__main__.TestHealthcareAPIIntegration.test_14_document_agent) ... 
+Document response time: 43.32 seconds
+ok
+test_15_combined_multi_agent (__main__.TestHealthcareAPIIntegration.test_15_combined_multi_agent) ... 
+Multi-agent response time: 26.45 seconds
+ok
+test_16_multiple_patients (__main__.TestHealthcareAPIIntegration.test_16_multiple_patients) ... ok
+test_17_unsupported_question (__main__.TestHealthcareAPIIntegration.test_17_unsupported_question) ... ok
+test_18_partial_response (__main__.TestHealthcareAPIIntegration.test_18_partial_response) ... ok
+test_19_empty_question (__main__.TestHealthcareAPIIntegration.test_19_empty_question) ... ok
+test_20_whitespace_question (__main__.TestHealthcareAPIIntegration.test_20_whitespace_question) ... ok
+test_21_missing_question (__main__.TestHealthcareAPIIntegration.test_21_missing_question) ... ok
+test_22_invalid_claim_status (__main__.TestHealthcareAPIIntegration.test_22_invalid_claim_status) ... ok
+test_23_invalid_pagination (__main__.TestHealthcareAPIIntegration.test_23_invalid_pagination) ... ok
+test_24_unknown_endpoint (__main__.TestHealthcareAPIIntegration.test_24_unknown_endpoint) ... ok
+test_25_invalid_http_method (__main__.TestHealthcareAPIIntegration.test_25_invalid_http_method) ... ok
+test_26_openapi_schema (__main__.TestHealthcareAPIIntegration.test_26_openapi_schema) ... ok
+
+API integration testing completed.
+
+----------------------------------------------------------------------
+Ran 26 tests in 79.808s
+
+OK

@@ -1,0 +1,4 @@
+Claim_ID,Patient_ID,Patient_Name,Claim_Amount,Rejection_Reason
+C304,P103,Mock Patient 3,15000,Missing documents
+C305,P104,Mock Patient 4,35000,Expired policy
+C309,P107,Mock Patient 7,18000,Missing documents

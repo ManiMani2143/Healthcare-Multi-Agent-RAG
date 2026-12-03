@@ -1,0 +1,87 @@
+
+============================================================
+FASTAPI VALIDATION TESTING
+============================================================
+2026-12-03 06:23:39,595 - INFO - Starting Healthcare Multi-Agent API
+Initializing Healthcare Backend Service...
+
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Healthcare Backend Service initialized successfully
+2026-12-03 06:23:39,623 - INFO - Healthcare API started successfully
+test_01_root_endpoint (__main__.TestAPIValidation.test_01_root_endpoint) ... 2026-12-03 06:23:39,636 - INFO - HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+ok
+test_02_valid_question (__main__.TestAPIValidation.test_02_valid_question) ... 
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+2026-12-03 06:23:39,651 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 200 OK"
+ok
+test_03_empty_question (__main__.TestAPIValidation.test_03_empty_question) ... 2026-12-03 06:23:39,658 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 422 Unprocessable Content"
+ok
+test_04_whitespace_question (__main__.TestAPIValidation.test_04_whitespace_question) ... 2026-12-03 06:23:39,663 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 422 Unprocessable Content"
+ok
+test_05_missing_question (__main__.TestAPIValidation.test_05_missing_question) ... 2026-12-03 06:23:39,670 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 422 Unprocessable Content"
+ok
+test_06_invalid_question_type (__main__.TestAPIValidation.test_06_invalid_question_type) ... 2026-12-03 06:23:39,677 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 422 Unprocessable Content"
+ok
+test_07_null_question (__main__.TestAPIValidation.test_07_null_question) ... 2026-12-03 06:23:39,681 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 422 Unprocessable Content"
+ok
+test_08_question_length (__main__.TestAPIValidation.test_08_question_length) ... 2026-12-03 06:23:39,689 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 422 Unprocessable Content"
+ok
+test_09_unsupported_question (__main__.TestAPIValidation.test_09_unsupported_question) ... 
+Selected route: unsupported
+2026-12-03 06:23:39,694 - INFO - HTTP Request: POST http://testserver/ask "HTTP/1.1 200 OK"
+ok
+test_10_invalid_claim_status (__main__.TestAPIValidation.test_10_invalid_claim_status) ... 2026-12-03 06:23:39,702 - INFO - HTTP Request: GET http://testserver/claims?status=Unknown "HTTP/1.1 422 Unprocessable Content"
+ok
+test_11_invalid_page (__main__.TestAPIValidation.test_11_invalid_page) ... 2026-12-03 06:23:39,708 - INFO - HTTP Request: GET http://testserver/claims?page=0 "HTTP/1.1 422 Unprocessable Content"
+ok
+test_12_invalid_page_size (__main__.TestAPIValidation.test_12_invalid_page_size) ... 2026-12-03 06:23:39,713 - INFO - HTTP Request: GET http://testserver/claims?page_size=101 "HTTP/1.1 422 Unprocessable Content"
+ok
+test_13_invalid_patient_id (__main__.TestAPIValidation.test_13_invalid_patient_id) ... 2026-12-03 06:23:39,717 - INFO - HTTP Request: GET http://testserver/claims?patient_id=ABC "HTTP/1.1 422 Unprocessable Content"
+ok
+test_14_invalid_policy_id (__main__.TestAPIValidation.test_14_invalid_policy_id) ... 2026-12-03 06:23:39,723 - INFO - HTTP Request: GET http://testserver/claims?policy_id=INVALID "HTTP/1.1 422 Unprocessable Content"
+ok
+test_15_unknown_endpoint (__main__.TestAPIValidation.test_15_unknown_endpoint) ... 2026-12-03 06:23:39,728 - INFO - HTTP Request: GET http://testserver/unknown-endpoint "HTTP/1.1 404 Not Found"
+ok
+test_16_invalid_http_method (__main__.TestAPIValidation.test_16_invalid_http_method) ... 2026-12-03 06:23:39,731 - INFO - HTTP Request: GET http://testserver/ask "HTTP/1.1 405 Method Not Allowed"
+ok
+test_17_valid_claim_filter (__main__.TestAPIValidation.test_17_valid_claim_filter) ... 2026-12-03 06:23:39,745 - INFO - HTTP Request: GET http://testserver/claims?status=Approved&patient_id=P101 "HTTP/1.1 200 OK"
+ok
+test_18_unknown_patient (__main__.TestAPIValidation.test_18_unknown_patient) ... 2026-12-03 06:23:39,760 - INFO - HTTP Request: GET http://testserver/claims?patient_id=P999 "HTTP/1.1 200 OK"
+ok
+test_19_documents_endpoint (__main__.TestAPIValidation.test_19_documents_endpoint) ... 2026-12-03 06:23:39,784 - INFO - HTTP Request: GET http://testserver/documents "HTTP/1.1 200 OK"
+ok
+test_20_openapi_schema (__main__.TestAPIValidation.test_20_openapi_schema) ... 2026-12-03 06:23:39,824 - INFO - HTTP Request: GET http://testserver/openapi.json "HTTP/1.1 200 OK"
+ok
+2026-12-03 06:23:39,828 - INFO - Shutting down Healthcare API
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.265s
+
+OK
+
+============================================================
+API VALIDATION TEST SUMMARY
+============================================================
+Total tests: 20
+Passed tests: 20
+Failed tests: 0
+Error tests: 0
+Skipped tests: 0
+Test pass rate: 100.00%
+
+All API validation tests passed successfully!

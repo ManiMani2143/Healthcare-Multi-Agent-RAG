@@ -1,0 +1,30 @@
+=================================================================
+FRONTEND API CLIENT TESTING
+=================================================================
+Backend URL: http://127.0.0.1:8000
+
+[PASS] Backend health
+[PASS] Retrieve all claims
+[PASS] Approved claims filter
+[PASS] Pending claims filter
+[PASS] Rejected claims filter
+[PASS] Patient filter
+[PASS] Policy filter
+[PASS] Claims pagination
+[PASS] Retrieve indexed documents
+[PASS] Database chatbot request
+[PASS] Unsupported question handling
+[PASS] Empty question validation
+[PASS] Invalid claim status validation
+[PASS] Invalid pagination validation
+[PASS] Backend connection failure handling
+
+=================================================================
+FRONTEND API CLIENT TEST SUMMARY
+=================================================================
+Total tests : 15
+Passed      : 15
+Failed      : 0
+Time taken  : 0.64 seconds
+
+ALL FRONTEND API CLIENT TESTS PASSED

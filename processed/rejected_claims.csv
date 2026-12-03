@@ -1,0 +1,4 @@
+Claim_ID,Patient_ID,Policy_ID,Claim_Amount,Claim_Status,Rejection_Reason,Claim_Date,Patient_Name,Age,Gender,City,Policy_Type,Coverage_Amount,Policy_Status
+C304,P103,POL203,15000,Rejected,Missing documents,2026-02-12,Mock Patient 3,33,Female,Bengaluru,Corporate,150000,Active
+C305,P104,POL204,35000,Rejected,Expired policy,2026-02-18,Mock Patient 4,37,Male,Chennai,Individual,175000,Expired
+C309,P107,POL207,18000,Rejected,Missing documents,2026-04-01,Mock Patient 7,49,Female,Chennai,Individual,250000,Active

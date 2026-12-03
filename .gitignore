@@ -1,0 +1,54 @@
+
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+healthcare_venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.toml
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.bak
+*.tmp
+*.swp
+preview_dashboard.py
+complete_task6.py
+package_project.py
+
+# Local backup directories
+reports/task6_backup_*/
+reports/packaging_backup_*/
+
+# Local chat exports
+reports/chatbot_session_*.json
+
+# Model downloads
+.cache/
+models/
+*.gguf
+*.safetensors
+
+# Build artifacts
+build/
+dist/
+*.egg-info/

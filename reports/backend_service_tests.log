@@ -1,0 +1,81 @@
+
+============================================================
+HEALTHCARE BACKEND SERVICE TESTING
+============================================================
+Initializing Healthcare Backend Service...
+
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Healthcare Backend Service initialized successfully
+Test 1 - All claims: PASSED
+Test 2 - Approved claims: PASSED
+Test 3 - Pending claims: PASSED
+Test 4 - Rejected claims: PASSED
+Test 5 - Patient filter: PASSED
+Test 6 - Policy filter: PASSED
+Test 7 - Combined filters: PASSED
+Test 8 - Pagination: PASSED
+Test 9 - Empty results: PASSED
+Test 10 - Invalid status: PASSED
+Test 11 - Document listing: PASSED
+Test 12 - Indexed documents: PASSED
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+Test 13 - Chatbot integration: PASSED
+
+Selected route: unsupported
+Test 14 - Unsupported question: PASSED
+
+Health check response:
+{
+    "status": "healthy",
+    "application": "Healthcare Multi-Agent RAG API",
+    "version": "1.0.0",
+    "timestamp": "2026-12-03T06:21:41.780708+00:00",
+    "components": {
+        "backend": {
+            "status": "healthy"
+        },
+        "project_files": {
+            "status": "healthy",
+            "missing_file_count": 0
+        },
+        "supervisor_agent": {
+            "status": "initialized"
+        },
+        "documents": {
+            "status": "healthy"
+        },
+        "ollama": {
+            "status": "healthy",
+            "server_available": true,
+            "model": "qwen2.5:3b",
+            "model_available": true
+        }
+    }
+}
+Test 15 - Health check: PASSED
+
+============================================================
+BACKEND SERVICE TEST SUMMARY
+============================================================
+Total tests: 15
+Passed tests: 15
+Failed tests: 0
+Test pass rate: 100.00%
+
+All backend service tests passed successfully!

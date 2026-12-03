@@ -1,0 +1,7 @@
+Claim_ID,Patient_ID,Policy_ID,Claim_Amount,Claim_Status,Rejection_Reason,Claim_Date,Patient_Name,Age,Gender,City,Policy_Type,Coverage_Amount,Policy_Status
+C301,P101,POL201,25000,Approved,,2026-01-05,Mock Patient 1,25,Female,Chennai,Individual,100000,Active
+C303,P102,POL202,80000,Approved,,2026-01-15,Mock Patient 2,29,Male,Pune,Family,125000,Active
+C306,P105,POL205,120000,Approved,,2026-03-01,Mock Patient 5,41,Female,Pune,Family,200000,Active
+C307,P105,POL205,60000,Approved,,2026-03-15,Mock Patient 5,41,Female,Pune,Family,200000,Active
+C310,P107,POL207,32000,Approved,,2026-04-05,Mock Patient 7,49,Female,Chennai,Individual,250000,Active
+C312,P102,POL202,10000,Approved,,2026-04-20,Mock Patient 2,29,Male,Pune,Family,125000,Active

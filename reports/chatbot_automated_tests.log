@@ -1,0 +1,450 @@
+
+======================================================================
+HEALTHCARE MULTI-AGENT CHATBOT TESTING
+======================================================================
+test_01_initialization (__main__.TestHealthcareChatbot.test_01_initialization) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+ok
+test_02_database_question (__main__.TestHealthcareChatbot.test_02_database_question) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+ok
+test_03_document_question (__main__.TestHealthcareChatbot.test_03_document_question) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: document
+Routing to document: What is the waiting period for pre-existing conditions
+
+Combining agent responses...
+ok
+test_04_combined_question (__main__.TestHealthcareChatbot.test_04_combined_question) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: both
+Routing to database: Show rejected claims
+Routing to document: What is the deadline for appealing a rejected insurance claim
+
+Combining agent responses...
+ok
+test_05_response_structure (__main__.TestHealthcareChatbot.test_05_response_structure) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+ok
+test_06_source_validation (__main__.TestHealthcareChatbot.test_06_source_validation) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+ok
+test_07_conversation_history (__main__.TestHealthcareChatbot.test_07_conversation_history) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+
+Selected route: database
+Routing to database: Show rejected claims
+
+Combining agent responses...
+ok
+test_08_empty_session_statistics (__main__.TestHealthcareChatbot.test_08_empty_session_statistics) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+ok
+test_09_session_statistics (__main__.TestHealthcareChatbot.test_09_session_statistics) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+
+Selected route: database
+Routing to database: Show rejected claims
+
+Combining agent responses...
+
+Selected route: unsupported
+ok
+test_10_unsupported_question (__main__.TestHealthcareChatbot.test_10_unsupported_question) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: unsupported
+ok
+test_11_unsupported_date_filter (__main__.TestHealthcareChatbot.test_11_unsupported_date_filter) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: unsupported
+ok
+test_12_partial_response (__main__.TestHealthcareChatbot.test_12_partial_response) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: document
+Routing to unsupported: Show approved claims in March
+Routing to document: What is the deadline for appealing a rejected insurance claim
+
+Combining agent responses...
+ok
+test_13_empty_question (__main__.TestHealthcareChatbot.test_13_empty_question) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+ok
+test_14_supervisor_failure (__main__.TestHealthcareChatbot.test_14_supervisor_failure) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+ok
+test_15_invalid_supervisor_response (__main__.TestHealthcareChatbot.test_15_invalid_supervisor_response) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+ok
+test_16_response_time (__main__.TestHealthcareChatbot.test_16_response_time) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+ok
+test_17_clear_history (__main__.TestHealthcareChatbot.test_17_clear_history) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+ok
+test_18_json_export (__main__.TestHealthcareChatbot.test_18_json_export) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: database
+Routing to database: Show approved claims
+
+Combining agent responses...
+ok
+test_19_json_serialization (__main__.TestHealthcareChatbot.test_19_json_serialization) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: database
+Routing to database: Show patient P101
+
+Combining agent responses...
+ok
+test_20_multiple_patient_queries (__main__.TestHealthcareChatbot.test_20_multiple_patient_queries) ... 
+Initializing Supervisor Agent...
+
+Initializing Database Agent...
+Database validation passed
+Patients loaded: 10
+Claims loaded: 12
+Policies loaded: 10
+Combined records: 12
+Database Agent initialized successfully
+
+Summary Agent initialized successfully
+Query Decomposer initialized successfully
+Supervisor Agent initialized successfully
+Initializing Healthcare Multi-Agent Chatbot...
+Chatbot initialized successfully
+
+Selected route: database
+Routing to database: Show patient P101
+Routing to database: Show patient P105
+
+Combining agent responses...
+ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.571s
+
+OK
+
+======================================================================
+CHATBOT AUTOMATED TEST SUMMARY
+======================================================================
+Total tests: 20
+Passed tests: 20
+Failed tests: 0
+Error tests: 0
+Skipped tests: 0
+Test pass rate: 100.00%
+Total execution time: 0.57 seconds
+
+All chatbot automated tests passed successfully!

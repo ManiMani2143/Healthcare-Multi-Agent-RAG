@@ -1,0 +1,13 @@
+Claim_ID,Patient_ID,Policy_ID,Claim_Amount,Claim_Status,Rejection_Reason,Claim_Date,Patient_Name,Age,Gender,City,Policy_Type,Coverage_Amount,Policy_Status
+C301,P101,POL201,25000,Approved,,2026-01-05,Mock Patient 1,25,Female,Chennai,Individual,100000,Active
+C302,P101,POL201,45000,Pending,,2026-02-10,Mock Patient 1,25,Female,Chennai,Individual,100000,Active
+C303,P102,POL202,80000,Approved,,2026-01-15,Mock Patient 2,29,Male,Pune,Family,125000,Active
+C304,P103,POL203,15000,Rejected,Missing documents,2026-02-12,Mock Patient 3,33,Female,Bengaluru,Corporate,150000,Active
+C305,P104,POL204,35000,Rejected,Expired policy,2026-02-18,Mock Patient 4,37,Male,Chennai,Individual,175000,Expired
+C306,P105,POL205,120000,Approved,,2026-03-01,Mock Patient 5,41,Female,Pune,Family,200000,Active
+C307,P105,POL205,60000,Approved,,2026-03-15,Mock Patient 5,41,Female,Pune,Family,200000,Active
+C308,P106,POL206,22000,Pending,,2026-03-20,Mock Patient 6,45,Male,Bengaluru,Corporate,225000,Active
+C309,P107,POL207,18000,Rejected,Missing documents,2026-04-01,Mock Patient 7,49,Female,Chennai,Individual,250000,Active
+C310,P107,POL207,32000,Approved,,2026-04-05,Mock Patient 7,49,Female,Chennai,Individual,250000,Active
+C311,P108,POL208,95000,Pending,,2026-04-12,Mock Patient 8,53,Male,Pune,Family,275000,Active
+C312,P102,POL202,10000,Approved,,2026-04-20,Mock Patient 2,29,Male,Pune,Family,125000,Active

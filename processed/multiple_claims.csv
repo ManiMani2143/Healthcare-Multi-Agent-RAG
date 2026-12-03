@@ -1,0 +1,5 @@
+Patient_ID,Total_Claims,Patient_Name,Age,Gender,City
+P101,2,Mock Patient 1,25,Female,Chennai
+P102,2,Mock Patient 2,29,Male,Pune
+P105,2,Mock Patient 5,41,Female,Pune
+P107,2,Mock Patient 7,49,Female,Chennai
